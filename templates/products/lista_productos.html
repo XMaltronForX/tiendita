@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Catálogo de Productos</h1>
+
+{% if productos %}
+    <ul>
+        {% for producto in productos %}
+            <li>
+                <h3>{{ producto.nombre }}</h3>
+
+                <p>
+                    <strong>Código:</strong>
+                    {{ producto.codigo }}
+                </p>
+
+                <p>
+                    <strong>Precio:</strong>
+                    ${{ producto.precio }}
+                </p>
+                <p>
+                    <strong>Stock disponible:</strong>
+                    {{ producto.stock_total }}
+                </p>
+                <a href="{% url 'detalle_producto' producto.id %}">
+                    Ver detalle
+                </a>
+
+                <br><br>
+
+                <a href="{% url 'agregar_al_carrito' producto.id %}">
+                    Agregar al carrito
+                </a>
+
+            </li>
+
+            <hr>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay productos.</p>
+{% endif %}
+
+{% endblock %}

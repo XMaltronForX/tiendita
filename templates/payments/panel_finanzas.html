@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Panel de Finanzas</h1>
+
+{% if pagos %}
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Orden</th>
+        <th>Cliente</th>
+        <th>Método</th>
+        <th>Estado pago</th>
+        <th>Monto</th>
+        <th>Fecha</th>
+    </tr>
+
+    {% for pago in pagos %}
+    <tr>
+        <td>#{{ pago.orden.id }}</td>
+        <td>{{ pago.orden.cliente.username }}</td>
+        <td>{{ pago.metodo }}</td>
+        <td>{{ pago.estado }}</td>
+        <td>${{ pago.monto }}</td>
+        <td>{{ pago.fecha_creacion }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No hay pagos registrados.</p>
+{% endif %}
+
+{% endblock %}

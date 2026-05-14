@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Panel Logístico</h1>
+
+{% if ordenes %}
+
+<table border="1" cellpadding="8">
+
+    <tr>
+        <th>Orden</th>
+        <th>Cliente</th>
+        <th>Estado</th>
+        <th>Despacho</th>
+        <th>Total</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for orden in ordenes %}
+
+    <tr>
+
+        <td>#{{ orden.id }}</td>
+
+        <td>{{ orden.cliente.username }}</td>
+
+        <td>{{ orden.estado }}</td>
+
+        <td>{{ orden.tipo_despacho }}</td>
+
+        <td>${{ orden.total }}</td>
+
+        <td>
+
+            {% if orden.estado == 'aprobada' %}
+                <a href="{% url 'preparar_orden' orden.id %}">
+                    Preparar
+                </a>
+            {% endif %}
+
+            {% if orden.estado == 'preparacion' %}
+                <a href="{% url 'despachar_orden' orden.id %}">
+                    Despachar
+                </a>
+            {% endif %}
+
+            {% if orden.estado == 'despachada' %}
+                <a href="{% url 'entregar_orden' orden.id %}">
+                    Marcar entregada
+                </a>
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No hay órdenes pendientes.</p>
+
+{% endif %}
+
+{% endblock %}

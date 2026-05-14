@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Orden creada correctamente</h1>
+
+<p><strong>Número de orden:</strong> #{{ orden.id }}</p>
+<p><strong>Cliente:</strong> {{ orden.cliente.username }}</p>
+<p><strong>Despacho:</strong> {{ orden.tipo_despacho }}</p>
+<p><strong>Estado:</strong> {{ orden.estado }}</p>
+<p><strong>Total:</strong> ${{ orden.total }}</p>
+
+{% if orden.pago %}
+    <p><strong>Estado del pago:</strong> {{ orden.pago.estado }}</p>
+    <p><strong>Método de pago:</strong> {{ orden.pago.metodo }}</p>
+
+    {% if orden.pago.estado == 'pendiente' %}
+        <a href="{% url 'iniciar_webpay' orden.id %}">
+            Pagar con Webpay
+        </a>
+    {% else %}
+        <p><strong>Pago realizado correctamente.</strong></p>
+    {% endif %}
+{% endif %}
+
+{% if orden.courier %}
+    <p><strong>Courier:</strong> {{ orden.courier }}</p>
+{% endif %}
+
+{% if orden.numero_seguimiento %}
+    <p>
+        <strong>Número seguimiento:</strong>
+        {{ orden.numero_seguimiento }}
+    </p>
+{% endif %}
+
+{% if orden.fecha_despacho %}
+    <p>
+        <strong>Fecha despacho:</strong>
+        {{ orden.fecha_despacho }}
+    </p>
+{% endif %}
+
+{% if orden.fecha_entrega %}
+    <p>
+        <strong>Fecha entrega:</strong>
+        {{ orden.fecha_entrega }}
+    </p>
+{% endif %}
+
+<h3>Detalle</h3>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio unitario</th>
+        <th>Subtotal</th>
+    </tr>
+
+    {% for detalle in orden.detalles.all %}
+    <tr>
+        <td>{{ detalle.producto.nombre }}</td>
+        <td>{{ detalle.cantidad }}</td>
+        <td>${{ detalle.precio_unitario }}</td>
+        <td>${{ detalle.subtotal }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="{% url 'mis_ordenes' %}">Ver mis órdenes</a>
+<br>
+<a href="{% url 'lista_productos' %}">Volver al catálogo</a>
+
+{% endblock %}

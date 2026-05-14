@@ -1,0 +1,119 @@
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MEDISTOCK</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:0;
+            padding:0;
+        }
+
+        .navbar{
+            background-color:#0B3C5D;
+            padding:15px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin-right:15px;
+            font-weight:bold;
+        }
+
+        .navbar-left,
+        .navbar-right{
+            display:flex;
+            align-items:center;
+        }
+
+        .container{
+            padding:20px;
+        }
+
+        .cart-badge{
+            background:red;
+            color:white;
+            border-radius:50%;
+            padding:3px 8px;
+            font-size:12px;
+            margin-left:5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+
+        <div class="navbar-left">
+            <a href="{% url 'inicio' %}">MEDISTOCK</a>
+            <a href="{% url 'lista_productos' %}">Productos</a>
+            {% if request.user.is_authenticated and request.user.role == 'logistico' %}
+                <a href="{% url 'ordenes_logistica' %}">
+                    Logística
+                </a>
+            {% endif %}
+            {% if request.user.is_authenticated and request.user.role == 'finanzas' %}
+                <a href="{% url 'panel_finanzas' %}">Finanzas</a>
+            {% endif %}
+            {% if request.user.is_authenticated and request.user.role == 'ejecutivo' %}
+                <a href="{% url 'panel_ejecutivo' %}">Ejecutivo</a>
+            {% endif %}
+            {% if request.user.is_authenticated and request.user.role == 'admin' %}
+                <a href="{% url 'dashboard_admin' %}">
+                    Dashboard
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="navbar-right">
+
+            <a href="{% url 'ver_carrito' %}">
+                🛒 Carrito
+
+                {% if cantidad_carrito > 0 %}
+                    <span class="cart-badge">
+                        {{ cantidad_carrito }}
+                    </span>
+                {% endif %}
+            </a>
+
+            {% if request.user.is_authenticated %}
+                <span style="color:white; margin-right:15px;">
+                    Hola {{ request.user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}">
+                    Cerrar sesión
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div style="background:red;color:white;padding:10px;margin-bottom:10px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
+

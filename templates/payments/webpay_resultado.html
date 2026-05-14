@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Resultado Webpay</h1>
+
+<p><strong>Orden:</strong> #{{ orden.id }}</p>
+
+<p><strong>Estado pago:</strong> {{ pago.estado }}</p>
+
+<p><strong>Monto:</strong> ${{ pago.monto }}</p>
+
+<p><strong>Status Webpay:</strong> {{ response.status }}</p>
+
+<a href="{% url 'detalle_orden' orden.id %}">
+    Volver a la orden
+</a>
+
+{% endblock %}

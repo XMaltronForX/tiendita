@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Confirmar compra</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <h3>Productos</h3>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+
+        {% for key, item in carrito.items %}
+        <tr>
+            <td>{{ item.nombre }}</td>
+            <td>${{ item.precio }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>${{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total: ${{ total }}</h3>
+
+    <label>Tipo de despacho:</label>
+    <select name="tipo_despacho" required>
+        <option value="normal">Normal</option>
+        <option value="express">Express</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Confirmar compra</button>
+</form>
+
+<br>
+
+<a href="{% url 'ver_carrito' %}">Volver al carrito</a>
+{% endblock %}

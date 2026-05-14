@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Dashboard Administrativo</h1>
+
+<hr>
+
+<h2>Métricas</h2>
+
+<p>
+    <strong>Total ventas:</strong>
+    ${{ total_ventas }}
+</p>
+
+<p>
+    <strong>Total órdenes:</strong>
+    {{ total_ordenes }}
+</p>
+
+<p>
+    <strong>Órdenes pendientes:</strong>
+    {{ ordenes_pendientes }}
+</p>
+
+<p>
+    <strong>Pagos aprobados:</strong>
+    {{ pagos_aprobados }}
+</p>
+
+<hr>
+
+<h2>Productos con bajo stock</h2>
+
+{% if bajo_stock %}
+
+<table border="1" cellpadding="8">
+
+    <tr>
+        <th>Producto</th>
+        <th>Bodega</th>
+        <th>Stock</th>
+    </tr>
+
+    {% for item in bajo_stock %}
+
+    <tr>
+        <td>{{ item.producto.nombre }}</td>
+        <td>{{ item.bodega.nombre }}</td>
+        <td>{{ item.stock }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No hay productos con bajo stock.</p>
+
+{% endif %}
+
+{% endblock %}
